@@ -1,0 +1,14 @@
+helmDefaults:
+  kubeContext: pops-dev
+  createNamespace: false
+  wait: true
+  waitForJobs: true
+  timeout: 900
+
+releases:
+  - name: prometheus
+    namespace: monitoring
+    chart: ./vendor/prometheus-27.52.0.tgz
+    version: 27.52.0
+    values:
+      - environments/test/prometheus-values.yaml
